@@ -1,0 +1,73 @@
+# ================================
+# Python
+# ================================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.Python
+
+# Virtual environments (we don't use them — Docker — but defensive)
+venv/
+.venv/
+env/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ================================
+# ML artifacts (added in later phases)
+# ================================
+# Trained models are large and regenerable from train script
+artifacts/
+models/*.joblib
+models/*.pkl
+*.h5
+
+# ================================
+# Data
+# ================================
+# Raw and processed data — too large / privacy concerns
+data/raw/
+data/processed/
+
+# ================================
+# Editor / IDE
+# ================================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ================================
+# OS junk
+# ================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ================================
+# Logs
+# ================================
+*.log
+logs/
+
+# ================================
+# Secrets — NEVER commit these
+# ================================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ================================
+# Personal / local-only files
+# ================================
+Issues.docx
+notes/
