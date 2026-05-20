@@ -1,0 +1,56 @@
+# Use official lightweight Python 3.11 image based on Debian Bookworm
+FROM python:3.11-slim-bookworm
+
+# Environment variables:
+# - Prevent Python from creating .pyc files
+# - Force stdout/stderr logs directly to terminal (useful in Docker)
+# - Disable pip version check for faster installs
+# - Disable pip cache to reduce image size
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1
+
+# Install required system packages
+RUN apt-get update && apt-get install -y --no-install-recommends \    
+    # OCR engine
+    tesseract-ocr \
+    # Tesseract development headers (needed for some Python OCR packages)
+    libtesseract-dev \    
+    # Compiler tools for building Python packages with C extensions
+    build-essential \    
+    # Git for cloning repositories/version control
+    git \    
+    # Curl for API testing/downloads
+    curl \    
+    # SSL certificates for secure HTTPS connections
+    ca-certificates \    
+    # Cleanup apt cache to reduce image size
+    && rm -rf /var/lib/apt/lists/*
+
+# Build arguments for non-root user creation
+ARG USERNAME=vscode
+ARG USER_UID=1000
+ARG USER_GID=$USER_UID
+
+# Create non-root group and user
+# More secure than running container as root
+RUN groupadd --gid $USER_GID $USERNAME \
+    && useradd --uid $USER_UID --gid $USER_GID -m -s /bin/bash $USERNAME
+
+# Set working directory inside container
+WORKDIR /workspace
+
+# Copy dependency file first
+# Helps Docker layer caching
+COPY requirements.txt /tmp/requirements.txt
+
+# Upgrade pip and install Python dependencies
+RUN python -m pip install --upgrade pip \
+    && pip install -r /tmp/requirements.txt
+
+# Switch to non-root user
+USER $USERNAME
+
+# Default container startup command
+CMD ["/bin/bash"]

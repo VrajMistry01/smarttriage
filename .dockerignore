@@ -1,0 +1,74 @@
+# ================================
+# Git internals
+# ================================
+.git/
+.gitignore
+.gitattributes
+
+# ================================
+# Python
+# ================================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+
+# Virtual envs (we use Docker but defensive)
+venv/
+.venv/
+env/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ================================
+# ML artifacts and data — don't bake into image
+# ================================
+artifacts/
+models/*.joblib
+models/*.pkl
+*.h5
+data/raw/
+data/processed/
+
+# ================================
+# OS / Editor junk
+# ================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ================================
+# Logs
+# ================================
+*.log
+logs/
+
+# ================================
+# Secrets — never bake into image
+# ================================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ================================
+# Docs (don't NEED them in the image, but harmless if you skip this section)
+# ================================
+README.md
+DESIGN.md
+PROJECT_SCOPE.md
+Issues.docx
+
+#
